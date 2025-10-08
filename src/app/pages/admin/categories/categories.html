@@ -1,0 +1,86 @@
+<div class="categories-page">
+  <div class="page-header">
+    <h2>Manage Categories</h2>
+    <button (click)="openCreateForm()" class="btn-new">
+      ➕ New Category
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading categories...</p>
+  </div>
+
+  <div *ngIf="!isLoading && categories.length === 0" class="empty-state">
+    <h3>No categories yet</h3>
+    <p>Create your first category to organize your blogs!</p>
+    <button (click)="openCreateForm()" class="btn-primary">Create Category</button>
+  </div>
+
+  <div class="categories-grid" *ngIf="!isLoading && categories.length > 0">
+    <div class="category-card" *ngFor="let category of categories">
+      <div class="category-content">
+        <h3>{{ category.name }}</h3>
+        <p *ngIf="category.description">{{ category.description }}</p>
+        <p *ngIf="!category.description" class="no-description">No description</p>
+      </div>
+      <div class="category-actions">
+        <button (click)="openEditForm(category)" class="btn-edit" title="Edit">
+          ✏️ Edit
+        </button>
+        <button (click)="deleteCategory(category.id)" class="btn-delete" title="Delete">
+          🗑️ Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>{{ isEditMode ? 'Edit Category' : 'Create New Category' }}</h3>
+        <button (click)="closeForm()" class="btn-close">✕</button>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #categoryForm="ngForm">
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+
+        <div class="form-group">
+          <label for="name">Category Name <span class="required">*</span></label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            [(ngModel)]="currentCategory.name"
+            required
+            placeholder="Enter category name"
+            [disabled]="isSaving"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="currentCategory.description"
+            rows="4"
+            placeholder="Enter category description (optional)"
+            [disabled]="isSaving"
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="closeForm()" [disabled]="isSaving">
+            Cancel
+          </button>
+          <button type="submit" class="btn-submit" [disabled]="!categoryForm.valid || isSaving">
+            {{ isSaving ? 'Saving...' : (isEditMode ? 'Update' : 'Create') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

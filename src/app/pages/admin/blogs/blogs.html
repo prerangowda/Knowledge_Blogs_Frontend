@@ -1,0 +1,61 @@
+<div class="blogs-page">
+  <div class="page-header">
+    <h2>Manage Blogs</h2>
+    <a routerLink="/admin/blogs/new" class="btn-new">
+      ➕ New Blog
+    </a>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading blogs...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="!isLoading && blogs.length === 0" class="empty-state">
+    <h3>No blogs yet</h3>
+    <p>Create your first blog to get started!</p>
+    <a routerLink="/admin/blogs/new" class="btn-primary">Create Blog</a>
+  </div>
+
+  <div class="blogs-table-container" *ngIf="!isLoading && blogs.length > 0">
+    <table class="blogs-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Author</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let blog of blogs">
+          <td class="title-cell">{{ blog.title }}</td>
+          <td>
+            <span class="category-badge" *ngIf="blog.category">
+              {{ blog.category.name }}
+            </span>
+            <span *ngIf="!blog.category">-</span>
+          </td>
+          <td>{{ formatDate(blog.createdDate) }}</td>
+          <td>{{ blog.author || '-' }}</td>
+          <td class="actions-cell">
+            <a [routerLink]="['/blogs', blog.id]" class="btn-view" title="View">
+              👁️
+            </a>
+            <a [routerLink]="['/admin/blogs/edit', blog.id]" class="btn-edit" title="Edit">
+              ✏️
+            </a>
+            <button (click)="deleteBlog(blog.id)" class="btn-delete" title="Delete">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

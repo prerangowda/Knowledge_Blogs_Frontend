@@ -1,12 +1,20 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter } from '@angular/router';
+// src/app/app.config.ts
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideRouter, Route } from '@angular/router';
+import { LoginComponent } from './pages/login/login';
+import { AdminComponent } from './pages/admin/admin';
+import { authGuard } from './guards/auth-guard';
+import { tokenInterceptor } from './interceptors/token-interceptor';
 
-import { routes } from './app.routes';
+const routes: Route[] = [
+  { path: 'login', component: LoginComponent },
+  { path: 'admin', component: AdminComponent, canActivate: [authGuard] },
+  { path: '', redirectTo: 'login', pathMatch: 'full' }
+];
 
-export const appConfig: ApplicationConfig = {
+export const appConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes)
+    provideRouter(routes),
+    provideHttpClient(withInterceptors([tokenInterceptor]))
   ]
 };

@@ -1,0 +1,104 @@
+<div class="blog-form-page">
+  <div class="page-header">
+    <h2>{{ isEditMode ? 'Edit Blog' : 'Create New Blog' }}</h2>
+    <a routerLink="/admin/blogs" class="btn-back">← Back to Blogs</a>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading blog...</p>
+  </div>
+
+  <div class="form-container" *ngIf="!isLoading">
+    <form (ngSubmit)="onSubmit()" #blogForm="ngForm">
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-group">
+        <label for="title">Title <span class="required">*</span></label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          [(ngModel)]="blog.title"
+          required
+          placeholder="Enter blog title"
+          [disabled]="isSaving"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="categoryId">Category <span class="required">*</span></label>
+        <select
+          id="categoryId"
+          name="categoryId"
+          [(ngModel)]="blog.categoryId"
+          required
+          [disabled]="isSaving"
+        >
+          <option [ngValue]="0" disabled>Select a category</option>
+          <option *ngFor="let category of categories" [ngValue]="category.id">
+            {{ category.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="author">Author</label>
+        <input
+          type="text"
+          id="author"
+          name="author"
+          [(ngModel)]="blog.author"
+          placeholder="Enter author name"
+          [disabled]="isSaving"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="imageUrl">Image URL</label>
+        <input
+          type="url"
+          id="imageUrl"
+          name="imageUrl"
+          [(ngModel)]="blog.imageUrl"
+          placeholder="https://example.com/image.jpg"
+          [disabled]="isSaving"
+        />
+        <small class="helper-text">Enter a URL to an image for your blog</small>
+      </div>
+
+      <div class="form-group">
+        <label for="content">Content <span class="required">*</span></label>
+        <textarea
+          id="content"
+          name="content"
+          [(ngModel)]="blog.content"
+          required
+          rows="12"
+          placeholder="Write your blog content here..."
+          [disabled]="isSaving"
+        ></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn-cancel"
+          routerLink="/admin/blogs"
+          [disabled]="isSaving"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="!blogForm.valid || isSaving"
+        >
+          {{ isSaving ? 'Saving...' : (isEditMode ? 'Update Blog' : 'Create Blog') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

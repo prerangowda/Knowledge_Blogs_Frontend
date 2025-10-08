@@ -1,0 +1,36 @@
+<div class="blog-details-container">
+  <nav class="breadcrumb">
+    <a routerLink="/">← Back to Home</a>
+  </nav>
+
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading blog...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    <h2>{{ errorMessage }}</h2>
+    <a routerLink="/" class="btn-home">Go to Home</a>
+  </div>
+
+  <article class="blog-article" *ngIf="blog && !isLoading">
+    <header class="article-header">
+      <span class="category-badge" *ngIf="blog.category">
+        {{ blog.category.name }}
+      </span>
+      <h1>{{ blog.title }}</h1>
+      <div class="article-meta">
+        <span class="date">{{ formatDate(blog.createdDate) }}</span>
+        <span class="author" *ngIf="blog.author">by {{ blog.author }}</span>
+      </div>
+    </header>
+
+    <div class="article-image" *ngIf="blog.imageUrl">
+      <img [src]="blog.imageUrl" [alt]="blog.title" />
+    </div>
+
+    <div class="article-content">
+      <p>{{ blog.content }}</p>
+    </div>
+  </article>
+</div>

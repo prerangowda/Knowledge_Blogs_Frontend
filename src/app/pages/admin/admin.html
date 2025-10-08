@@ -1,0 +1,37 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">Blog Admin</h2>
+    <nav class="nav-links">
+      <a routerLink="/admin" routerLinkActive="active">🏠 Dashboard</a>
+      <a routerLink="/add-blog" routerLinkActive="active">📝 Add Blog</a>
+      <button class="logout-btn" (click)="logout()">🚪 Logout</button>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <h1>📋 Blog Management</h1>
+    </header>
+
+    <section class="content">
+      <div *ngIf="loading" class="loading">Loading blogs...</div>
+
+      <div *ngIf="!loading && blogs.length === 0" class="no-blogs">
+        <p>No blogs found. Click <strong>Add Blog</strong> to create one.</p>
+      </div>
+
+      <div class="blog-grid" *ngIf="!loading && blogs.length > 0">
+        <div class="blog-card" *ngFor="let blog of blogs">
+          <h3>{{ blog.title }}</h3>
+          <p class="excerpt">{{ blog.content | slice:0:120 }}...</p>
+          <div class="actions">
+            <button class="edit" (click)="editBlog(blog.id)">Edit</button>
+            <button class="delete" (click)="deleteBlog(blog.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

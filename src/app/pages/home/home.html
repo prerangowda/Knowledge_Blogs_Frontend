@@ -1,0 +1,39 @@
+<div class="container mt-4">
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="text-center">
+    <p>Loading blogs...</p>
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Blog List -->
+  <div *ngIf="!isLoading && blogs.length > 0">
+    <div class="row">
+      <div class="col-md-4 mb-4" *ngFor="let blog of blogs">
+        <div class="card h-100">
+          <img *ngIf="blog.imageUrl" [src]="blog.imageUrl" class="card-img-top" alt="{{ blog.title }}">
+          <div class="card-body">
+            <h5 class="card-title">{{ blog.title }}</h5>
+            <p class="card-text">{{ getExcerpt(blog.content, 100) }}</p>
+            <p class="text-muted">
+              Category: {{ blog.category }} <br>
+              Author: {{ blog.author }} <br>
+              Date: {{ formatDate(blog.createdDate!) }}
+            </p>
+            <a [routerLink]="['/blog', blog.id]" class="btn btn-primary">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No blogs -->
+  <div *ngIf="!isLoading && blogs.length === 0" class="text-center">
+    <p>No blogs available.</p>
+  </div>
+
+</div>
